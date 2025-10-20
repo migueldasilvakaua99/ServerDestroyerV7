@@ -1,0 +1,38 @@
+--[[
+    Script Delta Executor: Teleporta você para um servidor privado Roblox
+    Para uso com executores que aceitam loadstring(game:HttpGet(...)).
+
+    COMO USAR:
+    1. Substitua PLACE_ID pelo PlaceId do jogo desejado.
+    2. Substitua PRIVATE_SERVER_CODE pela parte "code=" do link do seu servidor privado.
+       Exemplo de link: https://www.roblox.com/share?code=95e8ff68fde1c2448b392adb4a1e2b62&type=Server
+       Neste caso, PRIVATE_SERVER_CODE seria "95e8ff68fde1c2448b392adb4a1e2b62".
+    3. Salve o script em algum lugar e hospede via raw no GitHub/Pastebin.
+    4. Execute usando: loadstring(game:HttpGet("URL_DO_SCRIPT_RAW"))()
+]]
+
+local PLACE_ID = 123456789      -- coloque aqui o PlaceId do jogo desejado
+local PRIVATE_SERVER_CODE = "95e8ff68fde1c2448b392adb4a1e2b62" -- coloque aqui o código do servidor privado
+
+local TeleportService = game:GetService("TeleportService")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+if not player or not player:IsA("Player") then
+    return warn("Jogador não encontrado.")
+end
+
+local function logTeleportRequest()
+    print(string.format("[%s] Pedido de teleporte para servidor privado enviado para: %s (UserId: %d)",
+        os.date("%Y-%m-%d %H:%M:%S"), player.Name, player.UserId))
+end
+
+logTeleportRequest()
+
+local success, err = pcall(function()
+    TeleportService:TeleportToPlaceInstance(PLACE_ID, PRIVATE_SERVER_CODE, { player })
+end)
+
+if not success then
+    warn("Erro ao tentar teleportar jogador:", err)
+end
